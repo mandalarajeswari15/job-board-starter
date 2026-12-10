@@ -1,0 +1,14 @@
+
+{
+  "name": "careernest-job-portal",
+  "version": "1.0.0",
+  "description": "A responsive job portal built with HTML, CSS, JavaScript and Node.js",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

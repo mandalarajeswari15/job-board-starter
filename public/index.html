@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CareerNest - Discover jobs and internships.">
+  <title>CareerNest | Find Your Dream Job</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <header class="navbar">
+    <a href="#" class="logo">
+      <span class="logo-icon">C</span>
+      CareerNest
+    </a>
+
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#jobs">Explore Jobs</a>
+      <a href="#saved">Saved Jobs <span id="navSavedCount">0</span></a>
+    </nav>
+
+    <a href="#jobs" class="nav-button">Find a Job</a>
+  </header>
+
+  <main>
+
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">YOUR NEXT CAREER STARTS HERE</span>
+
+        <h1>Find the job that<br>matches your <span>ambition.</span></h1>
+
+        <p>
+          Discover opportunities, explore internships and take
+          the next step in your professional journey.
+        </p>
+
+        <form id="searchForm" class="search-box">
+          <div class="search-field">
+            <span>⌕</span>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Job title, skills or company"
+            >
+          </div>
+
+          <div class="search-divider"></div>
+
+          <div class="search-field location-field">
+            <span>⌖</span>
+            <input
+              type="text"
+              id="locationInput"
+              placeholder="Location"
+            >
+          </div>
+
+          <button type="submit" class="search-button">Search Jobs</button>
+        </form>
+
+        <div class="popular">
+          <span>Popular searches:</span>
+          <button data-search="Python Developer">Python Developer</button>
+          <button data-search="Backend Developer">Backend</button>
+          <button data-search="Internship">Internships</button>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="hero-card main-hero-card">
+          <div class="hero-card-icon">💼</div>
+          <h3>Your next opportunity</h3>
+          <p>Start building your future today.</p>
+          <div class="mini-progress"><span></span></div>
+          <small>Career growth starts here</small>
+        </div>
+
+        <div class="floating-card floating-one">
+          <span>✓</span> Discover opportunities
+        </div>
+
+        <div class="floating-card floating-two">
+          <strong>25+</strong>
+          <small>Sample listings</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-section">
+      <div class="stat">
+        <strong id="totalJobsStat">25</strong>
+        <span>Sample Jobs</span>
+      </div>
+
+      <div class="stat">
+        <strong id="remoteStat">0</strong>
+        <span>Remote Jobs</span>
+      </div>
+
+      <div class="stat">
+        <strong id="internshipStat">0</strong>
+        <span>Internships</span>
+      </div>
+
+      <div class="stat">
+        <strong id="savedStat">0</strong>
+        <span>Saved Jobs</span>
+      </div>
+    </section>
+
+    <section class="jobs-section" id="jobs">
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">CAREER OPPORTUNITIES</span>
+          <h2>Explore available jobs</h2>
+          <p>Find opportunities that match your skills and interests.</p>
+        </div>
+
+        <div class="heading-actions">
+          <button id="allJobsBtn" class="tab-button active">All Jobs</button>
+          <button id="savedJobsBtn" class="tab-button">Saved Jobs</button>
+        </div>
+      </div>
+
+      <div class="jobs-layout">
+
+        <aside class="filter-sidebar">
+          <div class="filter-title">
+            <h3>Filters</h3>
+            <button id="clearFilters">Clear all</button>
+          </div>
+
+          <div class="filter-group">
+            <h4>Job Type</h4>
+
+            <label><input type="checkbox" name="type" value="Full-time"> Full-time</label>
+            <label><input type="checkbox" name="type" value="Internship"> Internship</label>
+            <label><input type="checkbox" name="type" value="Part-time"> Part-time</label>
+          </div>
+
+          <div class="filter-group">
+            <h4>Work Mode</h4>
+
+            <label><input type="checkbox" name="mode" value="Remote"> Remote</label>
+            <label><input type="checkbox" name="mode" value="On-site"> On-site</label>
+          </div>
+
+          <div class="filter-group">
+            <h4>Experience</h4>
+
+            <label><input type="checkbox" name="experience" value="Fresher"> Fresher</label>
+            <label><input type="checkbox" name="experience" value="0-1 Years"> 0-1 Years</label>
+          </div>
+        </aside>
+
+        <div class="job-content">
+
+          <div class="results-toolbar">
+            <div>
+              <h3 id="resultsTitle">Latest opportunities</h3>
+              <p id="resultsCount">Loading jobs...</p>
+            </div>
+
+            <select id="sortSelect" aria-label="Sort jobs">
+              <option value="latest">Latest first</option>
+              <option value="salary">Highest salary</option>
+              <option value="oldest">Oldest first</option>
+            </select>
+          </div>
+
+          <div id="jobsList" class="jobs-list">
+            <div class="loading">Loading opportunities...</div>
+          </div>
+
+          <div id="emptyState" class="empty-state hidden">
+            <div class="empty-icon">🔎</div>
+            <h3>No jobs found</h3>
+            <p>Try changing your search or filters.</p>
+            <button id="emptyReset" class="primary-button">Clear Filters</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="saved-section" id="saved">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">YOUR SHORTLIST</span>
+          <h2>Saved jobs</h2>
+          <p>Keep your favourite opportunities in one place.</p>
+        </div>
+      </div>
+
+      <div id="savedJobsList" class="saved-grid"></div>
+
+      <div id="savedEmpty" class="empty-state">
+        <div class="empty-icon">♡</div>
+        <h3>No saved jobs yet</h3>
+        <p>Click the bookmark icon on a job to save it here.</p>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div>
+        <span class="eyebrow">TAKE THE NEXT STEP</span>
+        <h2>Your dream career is one opportunity away.</h2>
+        <p>Explore available opportunities and start your journey.</p>
+      </div>
+
+      <a href="#jobs" class="cta-button">Explore Jobs →</a>
+    </section>
+
+  </main>
+
+  <footer>
+    <a href="#" class="logo footer-logo">
+      <span class="logo-icon">C</span>
+      CareerNest
+    </a>
+
+    <p>© 2026 CareerNest. Demo job portal project.</p>
+    <p class="disclaimer">
+      Listings are fictional sample data for demonstration purposes.
+    </p>
+  </footer>
+
+  <dialog id="jobDialog" class="job-dialog">
+    <div id="dialogContent"></div>
+    <button id="closeDialog" class="dialog-close" aria-label="Close">×</button>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
